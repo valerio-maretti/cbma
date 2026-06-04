@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "numpy"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbma"
+version = "0.1.0"
+description = "Fast score-maximizing assignment solver with per-recipient capacity ranges (min/max) instead of exact quotas."
+readme = "readme.md"
+requires-python = ">=3.7"
+license = { text = "MIT" }
+authors = [{ name = "Valerio Maretti", email = "valerio.maretti@gmail.com" }]
+keywords = [
+    "assignment-problem",
+    "optimization",
+    "operations-research",
+    "combinatorial-optimization",
+    "capacity-constraints",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/valerio-maretti/cbma"
+Repository = "https://github.com/valerio-maretti/cbma"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Lets `import cbma` resolve from src/ without an editable install.
+pythonpath = ["src"]
+testpaths = ["tests"]
